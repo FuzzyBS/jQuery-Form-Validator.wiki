@@ -7,10 +7,10 @@ Just going by memory here to get a quick start on this page. _**I will verify th
 <form id="myForm">
     <input type="text" id="name" name="name" required placeholder="Name...">
     <input type="hidden" id="grecaptcha" name="grecaptcha" 
-        data-validate="recaptcha" 
-        data-validate-recaptcha-site-key="..." 
-        data-validate-recaptcha-size="compact" 
-        data-validate-recaptcha-style="dark">
+        data-validation="recaptcha" 
+        data-validation-recaptcha-sitekey="..." 
+        data-validation-recaptcha-size="compact" 
+        data-validation-recaptcha-theme="dark">
     <button type="submit">Submit</button>
 </form>
 ```
@@ -21,6 +21,9 @@ $(function(){
     'use strict';
     $('#myForm').validate({
         modules: 'security, disableSubmit',
+        reCaptchaSitekey: '...',
+        reCaptchaSize: 'compact',
+        reCaptchaTheme: 'light',
         onModulesLoaded: function() {
         },
         onSuccess: function() {
