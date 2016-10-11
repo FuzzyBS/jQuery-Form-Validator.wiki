@@ -1,13 +1,25 @@
 # Example use of Google reCaptcha
 
-Just going by memory here to get a quick start on this page. _**I will verify that the code is functional before this page is complete and ready to be pulled.**_
+Just a quickie wiki showing usage of the Google reCaptcha feature.
+
+## Register for a key from Google
+
+You'll need to register to obtain a site key and server key pair to use on your site.
+
+https://www.google.com/recaptcha/intro/index.html
+
+The Resources section shows API usage and has examples for various server-side implementations, including the PHP module referenced here.
+
+## Usage
+
+You can use either the HTML `data-validation-` tags or the JavaScript setting values. HTML values will override values passed in the settings.
 
 ### HTML:
 ```html
 <form id="myForm">
-    <input type="text" id="name" name="name" required placeholder="Name...">
-    <input type="hidden" id="grecaptcha" name="grecaptcha" 
-        data-validation="recaptcha" 
+    <input type="text" id="name" name="name" placeholder="Name..."
+        data-validation="required">
+    <input type="hidden" data-validation="recaptcha" 
         data-validation-recaptcha-sitekey="..." 
         data-validation-recaptcha-size="compact" 
         data-validation-recaptcha-theme="dark">
@@ -20,14 +32,16 @@ Just going by memory here to get a quick start on this page. _**I will verify th
 $(function(){
     'use strict';
     $('#myForm').validate({
-        modules: 'security, disableSubmit',
+        modules: 'html5, logic, security',
+        validateOnEvent: true,
         reCaptchaSitekey: '...',
         reCaptchaSize: 'compact',
         reCaptchaTheme: 'light',
-        onModulesLoaded: function() {
-        },
         onSuccess: function() {
-            /* put your AJAX code here */
+            /* 
+                put your AJAX code here 
+            */
+            return false;  // to prevent default submit action
         },
     });
 });
@@ -36,6 +50,26 @@ $(function(){
 ### PHP:
 ```php
 <?php 
-    require('Recaptcha');
+    require 'ReCaptcha/autoload.php';  // get this from Google
+
+	function addError ($errstr) {
+		/* your code to handle errors */
+	};
+
+	// check reCAPTCHA
+	if (isset($_POST['g-recaptcha-response'])) {
+		$recaptcha = new \ReCaptcha\ReCaptcha('...');  // your server key goes here
+		$resp = $recaptcha->verify($_POST['g-recaptcha-response'], $_SERVER['REMOTE_ADDR']);
+		if (!$resp->isSuccess()) {
+			// error:  grecaptcha failed verification
+			foreach ($resp->getErrorCodes() as $code) {
+				addError ($code);
+			};
+		};
+	} else {
+		// error:  grecaptcha not found
+		addError ( 'g-recaptcha-response not found' );
+	};
+
 ?>
 ```
