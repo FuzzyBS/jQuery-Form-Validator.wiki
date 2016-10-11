@@ -4,11 +4,11 @@ Just a quickie wiki showing usage of the Google reCaptcha feature.
 
 ## Register for a key from Google
 
-You'll need to register to obtain a site key and server key pair to use on your site.
+You'll need to register to obtain a site key and shared key pair to use on your site.
 
 https://www.google.com/recaptcha/intro/index.html
 
-The Resources section shows API usage and has examples for various server-side implementations, including the PHP module referenced here.
+The *Resources | Guide* section shows API usage and has examples for various server-side implementations, including the PHP module referenced here.
 
 ## Usage
 
@@ -35,7 +35,7 @@ $(function(){
         modules: 'html5, logic, security',
         validateOnEvent: true,
         reCaptchaSitekey: '...',
-        reCaptchaSize: 'compact',
+        reCaptchaSize: 'normal',
         reCaptchaTheme: 'light',
         onSuccess: function() {
             /* 
@@ -58,7 +58,7 @@ $(function(){
 
 	// check reCAPTCHA
 	if (isset($_POST['g-recaptcha-response'])) {
-		$recaptcha = new \ReCaptcha\ReCaptcha('...');  // your server key goes here
+		$recaptcha = new \ReCaptcha\ReCaptcha('...');  // your shared key from Google
 		$resp = $recaptcha->verify($_POST['g-recaptcha-response'], $_SERVER['REMOTE_ADDR']);
 		if (!$resp->isSuccess()) {
 			// error:  grecaptcha failed verification
