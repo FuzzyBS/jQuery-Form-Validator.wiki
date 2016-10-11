@@ -12,7 +12,7 @@ The *Resources | Guide* section shows API usage and has examples for various ser
 
 ## Usage
 
-You can use either the HTML `data-validation-` tags or the JavaScript setting values. HTML values will override values passed in the settings.
+You can use either the HTML `data-validation-` tags or the JavaScript config settings. JavaScript config settings will overwrite HTML values if both are used.
 
 ### HTML:
 ```html
