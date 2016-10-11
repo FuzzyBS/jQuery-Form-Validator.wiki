@@ -22,7 +22,8 @@ You can use either the HTML `data-validation-` tags or the JavaScript config set
     <input type="hidden" data-validation="recaptcha" 
         data-validation-recaptcha-sitekey="..." 
         data-validation-recaptcha-size="compact" 
-        data-validation-recaptcha-theme="dark">
+        data-validation-recaptcha-theme="dark"
+        data-validation-recaptcha-type="audio">
     <button type="submit">Submit</button>
 </form>
 ```
@@ -37,6 +38,7 @@ $(function(){
         reCaptchaSitekey: '...',
         reCaptchaSize: 'normal',
         reCaptchaTheme: 'light',
+        reCaptchaType: 'image',
         onSuccess: function() {
             /* 
                 put your AJAX code here 
